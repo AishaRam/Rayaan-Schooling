@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayaan's EHCP Journey — Parent & Outreach Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #c05621;
+            --accent-light: #dd6b20;
+            --success: #276749;
+            --success-bg: #f0fff4;
+            --warning: #975a16;
+            --warning-bg: #fffff0;
+            --danger: #c53030;
+            --danger-bg: #fff5f5;
+            --info: #2b6cb0;
+            --info-bg: #ebf8ff;
+            --text: #1a202c;
+            --text-muted: #4a5568;
+            --bg: #fffaf5;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 48px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .meta-info {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 12px 0;
+        }
+
+        nav a {
+            display: block;
+            padding: 8px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            background: var(--info-bg);
+            color: var(--primary);
+        }
+
+        nav a.outreach {
+            background: var(--accent);
+            color: white;
+        }
+
+        nav a.outreach:hover {
+            background: var(--accent-light);
+        }
+
+        /* Main content */
+        main {
+            padding: 48px 0;
+        }
+
+        section {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.25rem;
+            color: var(--primary-light);
+            margin: 24px 0 12px 0;
+        }
+
+        h4 {
+            font-weight: 600;
+            color: var(--text);
+            margin: 16px 0 8px 0;
+        }
+
+        p {
+            margin-bottom: 16px;
+        }
+
+        /* Alert boxes */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: var(--success-bg);
+            border-color: var(--success);
+        }
+
+        .alert-warning {
+            background: var(--warning-bg);
+            border-color: var(--warning);
+        }
+
+        .alert-danger {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+        }
+
+        .alert-info {
+            background: var(--info-bg);
+            border-color: var(--info);
+        }
+
+        .alert strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 24px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid var(--card);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .timeline-item.current::before {
+            background: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .timeline-item h4 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        .timeline-item.current h4 {
+            color: var(--accent);
+        }
+
+        /* School cards */
+        .school-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .school-card {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .school-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .school-card.recommended {
+            border-color: var(--success);
+            background: var(--success-bg);
+        }
+
+        .school-card.recommended::before {
+            content: '★ Recommended';
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .school-card h3 {
+            margin-top: 0;
+            font-size: 1.15rem;
+        }
+
+        .school-card .details {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .school-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .tag-good { background: #c6f6d5; color: #276749; }
+        .tag-neutral { background: #e2e8f0; color: #4a5568; }
+        .tag-caution { background: #feebc8; color: #975a16; }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 12px 0;
+            padding-left: 36px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist li::before {
+            content: '☐';
+            position: absolute;
+            left: 0;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .checklist li.done::before {
+            content: '☑';
+            color: var(--success);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Quote block */
+        .quote-block {
+            background: linear-gradient(135deg, var(--info-bg) 0%, #fff 100%);
+            border-left: 4px solid var(--primary);
+            padding: 20px 24px;
+            margin: 20px 0;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .quote-block cite {
+            display: block;
+            margin-top: 8px;
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Code/wording blocks */
+        .wording-block {
+            background: #f7fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 16px 0;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .wording-block-header {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        /* Copy button */
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-light);
+        }
+
+        /* Outreach section */
+        .outreach-section {
+            background: linear-gradient(135deg, #faf5ff 0%, #fff 100%);
+            border: 2px solid #9f7aea;
+        }
+
+        .outreach-section h2 {
+            color: #6b46c1;
+            border-color: #9f7aea;
+        }
+
+        /* Contact card */
+        .contact-card {
+            display: inline-block;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 8px 0;
+        }
+
+        .contact-card strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background: var(--bg);
+        }
+
+        /* Print styles */
+        @media print {
+            nav { display: none; }
+            section { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+            .copy-btn { display: none; }
+            header { background: var(--primary); -webkit-print-color-adjust: exact; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.75rem; }
+            section { padding: 20px; }
+            nav ul { gap: 2px; }
+            nav a { padding: 6px 12px; font-size: 0.8rem; }
+            .school-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Accordion */
+        .accordion-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--bg);
+            border: none;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: var(--info-bg);
+        }
+
+        .accordion-header::after {
+            content: '+';
+            font-size: 1.25rem;
+            font-weight: 400;
+        }
+
+        .accordion-item.open .accordion-header::after {
+            content: '−';
+        }
+
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item.open .accordion-content {
+            padding: 20px;
+            max-height: 2000px;
+        }
+
+        /* Progress indicator */
+        .progress-bar {
+            background: var(--border);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--accent));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .key-dates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .key-date {
+            background: var(--bg);
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .key-date .date {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .key-date .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Rayaan's EHCP Journey</h1>
+            <p class="subtitle">Comprehensive Guide for Parents & Outreach Team</p>
+            <div class="meta-info">
+                <span>📍 1 Rochdale Road, APO Apartments, Manchester</span>
+                <span>📅 Document Date: January 2026</span>
+                <span>📋 Status: Pre-Draft EHCP</span>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#next-steps">Next Steps</a></li>
+                <li><a href="#school-options">School Options</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#ehcp-wording">EHCP Wording</a></li>
+                <li><a href="#outreach" class="outreach">For Outreach Team</a></li>
+                <li><a href="#panel-objections">Panel Objections</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Overview Section -->
+            <section id="overview">
+                <h2>Rayaan's Profile Overview</h2>
+                
+                <div class="alert alert-success">
+                    <strong>Key Position</strong>
+                    Professional consensus from health bodies and the Rodney House Outreach Team recommends mainstream education. This significantly strengthens Rayaan's case for mainstream placement with full-time 1:1 support.
+                </div>
+
+                <h3>Medical Background</h3>
+                <p>Rayaan has a complex medical background with secondary developmental impact. His primary conditions include:</p>
+                <table>
+                    <tr>
+                        <th>Condition</th>
+                        <th>Educational Impact</th>
+                    </tr>
+                    <tr>
+                        <td>Hypopituitarism</td>
+                        <td>Affects stamina, alertness, regulation</td>
+                    </tr>
+                    <tr>
+                        <td>Central hypothyroidism</td>
+                        <td>Requires daily medication monitoring</td>
+                    </tr>
+                    <tr>
+                        <td>ACTH & Growth hormone deficiency</td>
+                        <td>Daily medications (hydrocortisone, levothyroxine, rhGH)</td>
+                    </tr>
+                    <tr>
+                        <td>Right microphthalmia & coloboma</td>
+                        <td>Environmental adaptation needed; adult mediation for safety</td>
+                    </tr>
+                    <tr>
+                        <td>Global developmental delay</td>
+                        <td>Delayed but progressing; not static impairment</td>
+                    </tr>
+                </table>
+
+                <h3>Support Requirements</h3>
+                <div class="alert alert-info">
+                    <strong>Full-time 1:1 Support Required</strong>
+                    Rayaan requires continuous adult supervision for safety (vision + mobility), emotional regulation and stamina, access to learning activities, and social integration. This is compatible with mainstream Reception.
+                </div>
+
+                <h3>Why Mainstream is Appropriate</h3>
+                <ul>
+                    <li>Professional recommendations explicitly support mainstream over special school</li>
+                    <li>His needs are <strong>predictable and stable</strong>, not behavioural crisis-driven</li>
+                    <li>EYFS (Reception) is naturally adult-led and differentiated</li>
+                    <li>Full-time 1:1 is a reasonable adjustment, commonly accommodated</li>
+                    <li>Progress is expected with structured adult support</li>
+                </ul>
+            </section>
+
+            <!-- Next Steps Section -->
+            <section id="next-steps">
+                <h2>Parent Action Plan — Next Steps</h2>
+
+                <div class="key-dates">
+                    <div class="key-date">
+                        <div class="date">14 Jan</div>
+                        <div class="label">Reception Application Deadline</div>
+                    </div>
+                    <div class="key-date">
+                        <div class="date">ASAP</div>
+                        <div class="label">Email SEN Caseworker</div>
+                    </div>
+                    <div class="key-date">
+                        <div class="date">Before EP</div>
+                        <div class="label">Prepare EP Briefing</div>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%;"></div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); text-align: center;">EHCP Progress: Pre-Draft Stage (25%)</p>
+
+                <h3>Immediate Actions (This Week)</h3>
+                <ul class="checklist">
+                    <li><strong>Submit Reception Application by 14 January 2026</strong><br>
+                        List Crown Street Primary School as first preference. This is procedural — it does not override EHCP rights. The EHCP placement will supersede normal admissions.</li>
+                    <li><strong>Send Email to SEN Caseworker (Template Below)</strong><br>
+                        Record parental preference for mainstream placement. Request Crown Street consultation during drafting.</li>
+                    <li><strong>Prepare for EP Visit</strong><br>
+                        The Educational Psychologist assessment will shape the draft EHCP. Guide the narrative toward mainstream suitability.</li>
+                </ul>
+
+                <h3>Email Template for SEN Caseworker</h3>
+                <div class="wording-block">
+                    <div class="wording-block-header">Email to Manchester City Council SEN Team</div>
+                    <p><strong>Subject:</strong> Rayaan [Surname] — EHCP Pre-Draft Parental Preference</p>
+                    <p>Dear SEN Caseworker,</p>
+                    <p>We are writing to confirm our parental preference regarding Rayaan's Education, Health and Care Plan, which is currently being constructed.</p>
+                    <p>Our preference is for Rayaan to attend a <strong>mainstream primary school with full-time 1:1 support</strong>, in line with the recommendations made by health professionals and the Rodney House Outreach Team.</p>
+                    <p>We believe <strong>Crown Street Primary School</strong> would be a suitable Reception placement for September 2026 and request that the school is formally consulted during the EHCP drafting process.</p>
+                    <p>We have also submitted Rayaan's mainstream Reception application in parallel with this EHCP process.</p>
+                    <p>Please confirm receipt and advise of next steps.</p>
+                    <p>Yours sincerely,<br>[Parent Names]</p>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('email-template')">📋 Copy Email Text</button>
+
+                <h3>Preparing for the Educational Psychologist (EP) Visit</h3>
+                <div class="alert alert-warning">
+                    <strong>This is a Critical Moment</strong>
+                    The EP's report will heavily influence the first EHCP draft. The goal is for the EP to confirm mainstream suitability.
+                </div>
+
+                <h4>What Parents Should Emphasise</h4>
+                <ul>
+                    <li>Rayaan <strong>engages</strong> with adults and peers</li>
+                    <li>He learns best with <strong>structure and routine</strong></li>
+                    <li>His difficulties are <strong>access-related</strong>, not behavioural</li>
+                    <li>He benefits from <strong>consistent adult mediation</strong></li>
+                    <li>Professionals recommend <strong>mainstream provision</strong></li>
+                </ul>
+
+                <h4>What to Avoid Saying</h4>
+                <ul>
+                    <li>❌ "He needs someone all the time because he's unsafe"</li>
+                    <li>❌ "He can't cope without constant intervention"</li>
+                    <li>❌ Anything that sounds like crisis management</li>
+                </ul>
+
+                <div class="quote-block">
+                    Frame the 1:1 as <strong>supported participation</strong>, not containment. The goal sentence in the EP report should be: "Rayaan is able to engage in learning activities within a mainstream early years environment when provided with consistent 1:1 adult support."
+                </div>
+
+                <h3>What NOT to Do</h3>
+                <div class="alert alert-danger">
+                    <strong>Common Mistakes to Avoid</strong>
+                    <ul style="margin-top: 8px; margin-left: 20px;">
+                        <li>Do not accept vague wording like "may require" or "as needed"</li>
+                        <li>Do not agree to "shared support" instead of dedicated 1:1</li>
+                        <li>Do not let "review later" replace provision now</li>
+                        <li>Do not allow cost to be discussed as a factor</li>
+                        <li>Do not let special school be framed as "safer" without evidence</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- School Options Section -->
+            <section id="school-options">
+                <h2>School Options Comparison</h2>
+                <p>All schools below are viable mainstream options for Rayaan. Crown Street remains the strategically strongest choice.</p>
+
+                <div class="school-grid">
+                    <div class="school-card recommended">
+                        <h3>Crown Street Primary School</h3>
+                        <div class="details">
+                            19 Silvercroft Street, Manchester M15 4ZB<br>
+                            ☎️ 0161 549 7150 | Headteacher: Mrs Heleyna Thompson
+                        </div>
+                        <p>New mainstream primary (opened Sept 2024). EYFS-focused with small cohorts. Modern building with rooftop playground. Part of The Laurus Trust.</p>
+                        <div class="tags">
+                            <span class="tag tag-good">New School</span>
+                            <span class="tag tag-good">Small Cohorts</span>
+                            <span class="tag tag-good">Modern Building</span>
+                            <span class="tag tag-neutral">No Ofsted Yet</span>
+                        </div>
+                        <h4 style="margin-top: 16px;">Why This is the Best Option:</h4>
+                        <ul style="font-size: 0.9rem;">
+                            <li>No legacy SEN saturation</li>
+                            <li>Flexible staff deployment for 1:1</li>
+                            <li>Physical design suits visual/mobility needs</li>
+                            <li>Cannot credibly argue "incompatibility"</li>
+                            <li>Reception-heavy environment</li>
+                        </ul>
+                    </div>
+
+                    <div class="school-card">
+                        <h3>St Luke's CofE Primary School</h3>
+                        <div class="details">
+                            Langport Avenue, Longsight, Manchester M12 4NG<br>
+                            ☎️ 0161 273 3648 | SENCo: Mrs Jayne Stoba
+                        </div>
+                        <p>Established mainstream primary with experienced SENCo. Historically accepts EHCP pupils with 1:1 support. Church of England voluntary aided.</p>
+                        <div class="tags">
+                            <span class="tag tag-good">Ofsted: Good (May 2024)</span>
+                            <span class="tag tag-good">Experienced SENCo</span>
+                            <span class="tag tag-neutral">Faith School</span>
+                            <span class="tag tag-caution">Older Building</span>
+                        </div>
+                    </div>
+
+                    <div class="school-card">
+                        <h3>St Michael's CofE Primary School</h3>
+                        <div class="details">
+                            Trafford (outside Manchester Council)<br>
+                            Ofsted: Good (Nov 2023)
+                        </div>
+                        <p>Good-rated school with positive reports on learning environment. Note: Trafford LA jurisdiction, not Manchester — may complicate EHCP coordination.</p>
+                        <div class="tags">
+                            <span class="tag tag-good">Ofsted: Good</span>
+                            <span class="tag tag-neutral">Trafford LA</span>
+                            <span class="tag tag-caution">Cross-boundary</span>
+                        </div>
+                    </div>
+
+                    <div class="school-card">
+                        <h3>Wilmslow Preparatory School</h3>
+                        <div class="details">
+                            Grove Avenue, Wilmslow SK9 5EG<br>
+                            Independent School (Private)
+                        </div>
+                        <p>Rayaan's brother attends. Very small class sizes and high pastoral support. However, LA funding unlikely — parents would likely self-fund.</p>
+                        <div class="tags">
+                            <span class="tag tag-good">Sibling Attends</span>
+                            <span class="tag tag-good">Small Classes</span>
+                            <span class="tag tag-caution">Private (Self-Fund)</span>
+                            <span class="tag tag-caution">Travel Distance</span>
+                        </div>
+                        <div class="alert alert-warning" style="margin-top: 12px; font-size: 0.9rem;">
+                            <strong>Strategic Note:</strong> If positioned as preferred, the council may argue mainstream state is therefore suitable. Frame as family preference only, not primary EHCP placement.
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Ofsted Summary</h3>
+                <table>
+                    <tr>
+                        <th>School</th>
+                        <th>Latest Ofsted</th>
+                        <th>Notes</th>
+                    </tr>
+                    <tr>
+                        <td>Crown Street Primary</td>
+                        <td>No inspection yet</td>
+                        <td>New school (opened Sept 2024)</td>
+                    </tr>
+                    <tr>
+                        <td>St Luke's CofE Primary</td>
+                        <td><span class="tag tag-good">Good</span> (May 2024)</td>
+                        <td>Strong inclusive environment</td>
+                    </tr>
+                    <tr>
+                        <td>St Michael's CofE Primary</td>
+                        <td><span class="tag tag-good">Good</span> (Nov 2023)</td>
+                        <td>Trafford jurisdiction</td>
+                    </tr>
+                </table>
+
+                <h3>Recommended Preference Order</h3>
+                <ol>
+                    <li><strong>Crown Street Primary School</strong> — primary preference</li>
+                    <li><strong>St Luke's CofE Primary School</strong> — mainstream fallback</li>
+                    <li><strong>Wilmslow Prep</strong> — mention only as family continuity preference (if at all)</li>
+                </ol>
+            </section>
+
+            <!-- Timeline Section -->
+            <section id="timeline">
+                <h2>EHCP Process Timeline</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item current">
+                        <h4>Now — Pre-Draft Stage</h4>
+                        <p>The EHCP is being constructed. The LA is gathering reports and forming its view. <strong>This is your maximum leverage point.</strong></p>
+                        <ul>
+                            <li>Submit Reception application by 14 Jan</li>
+                            <li>Send preference email to SEN caseworker</li>
+                            <li>Prepare for EP assessment</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>EP Assessment</h4>
+                        <p>Educational Psychologist will assess Rayaan's cognitive functioning, attention, engagement, and learning readiness. Aim for confirmation of mainstream suitability.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Reports Gathered</h4>
+                        <p>All professional reports (EP, SALT, OT, health) are compiled. Request copies as they're completed. Check each supports mainstream placement.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Draft EHCP Issued</h4>
+                        <p>Parents receive 15 days to comment and request amendments. This is where you formally insist on specific 1:1 hours, mainstream placement, and Crown Street as named school.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>School Consultation</h4>
+                        <p>Manchester SEN team will formally consult Crown Street. The school must respond with evidence if refusing. Legal bar for refusal is very high.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Final EHCP Issued</h4>
+                        <p>If Crown Street is named in Section I, the school is legally obligated to offer a place — regardless of normal admissions outcome.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>If Refused — SEND Tribunal</h4>
+                        <p>Parents have appeal rights. Given professional consensus for mainstream, tribunal case would be strong. This is fallback only.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EHCP Wording Section -->
+            <section id="ehcp-wording">
+                <h2>Recommended EHCP Wording</h2>
+                <p>Use this exact language when commenting on drafts or communicating with the SEN team. Specific = enforceable.</p>
+
+                <h3>Section B — Special Educational Needs</h3>
+                <div class="wording-block">
+                    <div class="wording-block-header">Recommended Wording for Section B</div>
+                    Rayaan presents with a complex medical background with associated global developmental delay, motor delay, and visual impairment. These needs impact his stamina, mobility, sensory processing, and access to learning activities. Rayaan requires consistent adult support to ensure safety, facilitate engagement, and scaffold learning within an early years educational environment. With appropriate support, Rayaan is able to participate in age-appropriate learning activities and benefit from peer interaction.
+                </div>
+                <button class="copy-btn" onclick="copyText(this)">📋 Copy Section B Text</button>
+
+                <h3>Section F — Special Educational Provision</h3>
+                <div class="wording-block">
+                    <div class="wording-block-header">Recommended Wording for Section F (Non-Negotiable)</div>
+                    Rayaan requires a dedicated, trained 1:1 support adult for the full school day (approximately [X] hours per week) to:
+                    <ul style="margin: 12px 0 12px 24px;">
+                        <li>ensure safety in light of visual impairment and delayed mobility</li>
+                        <li>support emotional regulation and stamina</li>
+                        <li>facilitate access to learning activities and routines</li>
+                        <li>support communication and interaction with peers</li>
+                    </ul>
+                    This support should be proactive, consistent, and focused on enabling participation and the gradual development of independence.
+                </div>
+                <button class="copy-btn" onclick="copyText(this)">📋 Copy Section F Text</button>
+
+                <div class="alert alert-danger">
+                    <strong>Language to AVOID in Section F:</strong>
+                    <ul style="margin-top: 8px; margin-left: 20px;">
+                        <li>"may require" — too vague, unenforceable</li>
+                        <li>"when available" — allows dilution</li>
+                        <li>"shared support" — Rayaan needs dedicated 1:1</li>
+                        <li>"as needed" — invites reduction</li>
+                        <li>"access to support" — must be continuous provision</li>
+                    </ul>
+                </div>
+
+                <h3>Placement Rationale</h3>
+                <div class="wording-block">
+                    <div class="wording-block-header">Critical Sentence for Placement Decision</div>
+                    At this stage of Rayaan's development, his needs are best met within a mainstream early years setting with full-time individual support, rather than a specialist provision. This approach aligns with professional recommendations and represents the least restrictive and most developmentally appropriate environment.
+                </div>
+                <button class="copy-btn" onclick="copyText(this)">📋 Copy Placement Rationale</button>
+
+                <h3>Crown Street Specific Justification</h3>
+                <div class="wording-block">
+                    <div class="wording-block-header">Why Crown Street is Appropriate</div>
+                    We believe Crown Street Primary School is an appropriate and suitable mainstream placement for Rayaan at Reception, given its early years focus, smaller cohorts, and ability to implement full-time 1:1 support as specified in his EHCP.
+                </div>
+                <button class="copy-btn" onclick="copyText(this)">📋 Copy Crown Street Justification</button>
+            </section>
+
+            <!-- Outreach Section -->
+            <section id="outreach" class="outreach-section">
+                <h2>For the Outreach Team — Rodney House</h2>
+                <p>This section contains information and suggestions specifically for the Outreach Team's contribution to Rayaan's EHCP.</p>
+
+                <div class="alert alert-info">
+                    <strong>Your Recommendation is Decisive</strong>
+                    The Rodney House Outreach Team's recommendation that mainstream school is better for Rayaan than a special school carries substantial evidential weight. This recommendation should be clearly documented in writing and included in the EHCP.
+                </div>
+
+                <h3>Key Points for Outreach Report</h3>
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab(event, 'tab-wording')">Report Wording</button>
+                    <button class="tab" onclick="showTab(event, 'tab-evidence')">Evidence Points</button>
+                    <button class="tab" onclick="showTab(event, 'tab-avoid')">Language to Avoid</button>
+                </div>
+
+                <div id="tab-wording" class="tab-content active">
+                    <h4>Recommended Wording for Outreach Report</h4>
+                    <div class="wording-block">
+                        <div class="wording-block-header">Mainstream Suitability Statement</div>
+                        Based on regular observations and engagement with Rayaan, we recommend that he would benefit from placement in a mainstream early years setting with appropriate support, rather than a specialist provision at this stage. Rayaan responds positively to structured routines, consistent adult mediation, and peer interaction. His developmental needs can be met within a mainstream environment when provided with continuous 1:1 support.
+                        <br><br>
+                        A mainstream Reception setting offers Rayaan access to peer modelling, language exposure, and social learning opportunities that would support his development. With proactive adult scaffolding, he can participate meaningfully in age-appropriate activities.
+                    </div>
+                    <button class="copy-btn" onclick="copyText(this)">📋 Copy Outreach Wording</button>
+                </div>
+
+                <div id="tab-evidence" class="tab-content">
+                    <h4>Evidence Points to Document</h4>
+                    <ul>
+                        <li><strong>Engagement:</strong> How Rayaan engages with familiar adults and responds to routines</li>
+                        <li><strong>Progress:</strong> Any developmental progress observed during support</li>
+                        <li><strong>Strategies that work:</strong> Specific approaches that help Rayaan access activities</li>
+                        <li><strong>Peer interaction:</strong> Any positive engagement with other children</li>
+                        <li><strong>Professional consensus:</strong> Confirmation that health professionals share the mainstream recommendation</li>
+                    </ul>
+                </div>
+
+                <div id="tab-avoid" class="tab-content">
+                    <h4>Language to Avoid</h4>
+                    <ul>
+                        <li>❌ "May struggle in mainstream" — implies unsuitability</li>
+                        <li>❌ "Requires constant supervision due to risk" — sounds like containment</li>
+                        <li>❌ "Significant challenges" without solutions</li>
+                        <li>❌ "Complex needs may be difficult to manage" — invites special school assumption</li>
+                    </ul>
+                    <h4>Better Framing</h4>
+                    <ul>
+                        <li>✅ "With consistent 1:1 support, Rayaan can access..."</li>
+                        <li>✅ "Rayaan's needs are predictable and manageable with..."</li>
+                        <li>✅ "Adult mediation enables Rayaan to participate in..."</li>
+                    </ul>
+                </div>
+
+                <h3>Critical EHCP Contribution Points</h3>
+                <p>The Outreach report should explicitly state:</p>
+                <ol>
+                    <li><strong>Professional consensus supports mainstream education</strong></li>
+                    <li><strong>Special school placement is not recommended</strong> at this stage</li>
+                    <li><strong>Inclusion with support is the preferred pathway</strong></li>
+                    <li>Rayaan's needs are <strong>access-related</strong>, not behavioural</li>
+                    <li>He benefits from <strong>peer modelling and social learning</strong> available in mainstream</li>
+                </ol>
+
+                <div class="alert alert-warning">
+                    <strong>If Not Written, It Can Be Ignored</strong>
+                    Professional recommendations must be explicitly documented in writing, not just discussed verbally. The EHCP panel will rely on written evidence. Ensure the mainstream recommendation appears clearly in the Outreach contribution.
+                </div>
+
+                <h3>1:1 Support Framing for Outreach</h3>
+                <div class="wording-block">
+                    <div class="wording-block-header">How to Frame Full-Time 1:1 Support</div>
+                    Rayaan requires continuous adult support to:
+                    <ul style="margin: 12px 0 12px 24px;">
+                        <li>Ensure safety due to visual impairment and mobility development</li>
+                        <li>Scaffold access to learning activities</li>
+                        <li>Support emotional regulation and stamina</li>
+                        <li>Facilitate communication and peer interaction</li>
+                    </ul>
+                    This support should be <strong>proactive and enabling</strong>, focused on building independence over time. The 1:1 adult acts as a bridge to participation, not a barrier to inclusion.
+                </div>
+                <button class="copy-btn" onclick="copyText(this)">📋 Copy 1:1 Framing</button>
+            </section>
+
+            <!-- Panel Objections Section -->
+            <section id="panel-objections">
+                <h2>Anticipated Panel Objections — Pre-Neutralised</h2>
+                <p>Below are the objections a SEN panel may raise, along with evidence-based responses ready for use.</p>
+
+                <div class="accordion-item open">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        "Rayaan's needs are too complex for mainstream"
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>Why panels raise this:</strong> They see multiple diagnoses and conflate medical complexity with educational incompatibility.</p>
+                        <h4>Response:</h4>
+                        <div class="wording-block">
+                            Rayaan's complexity is medical in origin, not behavioural or cognitive in a way that prevents mainstream access. His educational needs are predictable, stable, and manageable with consistent adult support. Professional consensus, including outreach and health teams, recommends a mainstream placement as the most developmentally appropriate environment at this stage.
+                        </div>
+                        <p><strong>Legal point:</strong> Complexity ≠ incompatibility. Only unmanageable disruption qualifies — which is not present here.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        "Full-time 1:1 suggests a specialist setting"
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>Why panels raise this:</strong> They treat 1:1 as a proxy for special-school suitability.</p>
+                        <h4>Response:</h4>
+                        <div class="wording-block">
+                            Full-time 1:1 support is a reasonable adjustment, not an indicator of unsuitability. In EYFS settings, 1:1 provision is common and aligns with the adult-led, play-based structure of Reception. The support enables access rather than compensating for behavioural risk or exclusionary need.
+                        </div>
+                        <p><strong>Critical distinction:</strong> 1:1 here = access + safety, not containment.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        "Crown Street is new and may lack SEN capacity"
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>Why panels raise this:</strong> Risk aversion — new = unknown.</p>
+                        <h4>Response:</h4>
+                        <div class="wording-block">
+                            Crown Street's status as a new school is a strength, not a weakness. It has small Reception cohorts, no entrenched SEN saturation, flexibility in deployment of support staff, and a modern physical environment suited to visual and mobility needs. There is no evidence-based reason to assume incapacity, and refusal on speculative grounds would be unlawful.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        "Medical needs may be difficult to manage"
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>Why panels raise this:</strong> Fear of liability or medical incidents.</p>
+                        <h4>Response:</h4>
+                        <div class="wording-block">
+                            Rayaan's medical needs are stable and managed, with no requirement for invasive procedures during the school day. His needs relate to supervision and awareness rather than medical intervention. Schools routinely accommodate pupils with endocrine conditions under standard care plans.
+                        </div>
+                        <p><strong>Key point:</strong> This is monitoring, not treatment.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        "Special school may be more appropriate long-term"
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>Why panels raise this:</strong> Static thinking vs developmental trajectory.</p>
+                        <h4>Response:</h4>
+                        <div class="wording-block">
+                            Placement decisions must be based on current need, not speculative future pathways. At present, Rayaan benefits from peer modelling, language exposure, and social learning that are best delivered in a mainstream early years environment. Future reviews can reassess provision if needs change.
+                        </div>
+                        <p><strong>Legal basis:</strong> Least restrictive provision principles.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        "Visual impairment and mobility delay raise safety concerns"
+                    </button>
+                    <div class="accordion-content">
+                        <h4>Response:</h4>
+                        <div class="wording-block">
+                            Safety concerns are explicitly mitigated by the provision of continuous 1:1 supervision, which is already specified as necessary. With this adjustment in place, risk is managed and does not exceed that routinely accommodated in mainstream EYFS settings.
+                        </div>
+                        <p><strong>Key point:</strong> Risk is controlled, not inherent.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        "Funding implications are significant"
+                    </button>
+                    <div class="accordion-content">
+                        <h4>Response:</h4>
+                        <div class="wording-block">
+                            Funding considerations cannot lawfully determine placement. Once provision is specified in Section F of the EHCP, the Local Authority is responsible for securing it. Cost is not a permissible reason to deny a suitable mainstream placement.
+                        </div>
+                        <p><strong>Legal basis:</strong> This is settled SEND law under the Children and Families Act 2014.</p>
+                    </div>
+                </div>
+
+                <h3>Panel-Ready Closing Position</h3>
+                <div class="wording-block">
+                    <div class="wording-block-header">Use This Verbatim If Needed</div>
+                    Taking into account professional recommendations, Rayaan's developmental profile, and the nature of his required support, Crown Street Primary School represents a suitable and lawful mainstream placement. With full-time 1:1 provision, his needs can be met without incompatibility with the efficient education of others. This placement aligns with statutory guidance, least-restrictive principles, and Rayaan's best interests at this stage of development.
+                </div>
+                <button class="copy-btn" onclick="copyText(this)">📋 Copy Closing Position</button>
+            </section>
+
+            <!-- Resources Section -->
+            <section id="resources">
+                <h2>Contacts & Resources</h2>
+
+                <h3>Key Contacts</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                    <div class="contact-card">
+                        <strong>Manchester City Council SEN Team</strong>
+                        EHC Assessment Team<br>
+                        📧 ehcassessment@manchester.gov.uk
+                    </div>
+                    <div class="contact-card">
+                        <strong>Crown Street Primary School</strong>
+                        19 Silvercroft Street, M15 4ZB<br>
+                        ☎️ 0161 549 7150<br>
+                        📧 admin@crownstreetprimary.org.uk
+                    </div>
+                    <div class="contact-card">
+                        <strong>St Luke's CofE Primary (SENCo)</strong>
+                        Mrs Jayne Stoba<br>
+                        ☎️ 0161 273 3648<br>
+                        📧 j.stoba@st-lukes.manchester.sch.uk
+                    </div>
+                </div>
+
+                <h3>Important Legal References</h3>
+                <ul>
+                    <li><strong>Children and Families Act 2014</strong> — Establishes presumption of mainstream inclusion</li>
+                    <li><strong>SEND Code of Practice 2015</strong> — Guidance on EHCP process and parental rights</li>
+                    <li><strong>Section I of EHCP</strong> — Where the named school must be specified</li>
+                    <li><strong>15-day comment period</strong> — Parents' right to respond to draft EHCP</li>
+                </ul>
+
+                <h3>Parent Support Organisations</h3>
+                <ul>
+                    <li><strong>IPSEA</strong> (Independent Provider of Special Education Advice) — ipsea.org.uk</li>
+                    <li><strong>SOS!SEN</strong> — sossen.org.uk</li>
+                    <li><strong>Manchester Parent Carer Forum</strong> — manchesterparentcarerforum.org.uk</li>
+                </ul>
+
+                <h3>Document Version</h3>
+                <table>
+                    <tr>
+                        <td>Created</td>
+                        <td>January 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Status</td>
+                        <td>Pre-Draft EHCP Stage</td>
+                    </tr>
+                    <tr>
+                        <td>Primary Preference</td>
+                        <td>Crown Street Primary School</td>
+                    </tr>
+                    <tr>
+                        <td>Application Deadline</td>
+                        <td>14 January 2026</td>
+                    </tr>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <footer style="background: var(--primary); color: white; padding: 24px 0; text-align: center; font-size: 0.9rem;">
+        <div class="container">
+            <p>This document is for guidance purposes. For legal advice, consult IPSEA or a SEND solicitor.</p>
+            <p style="opacity: 0.7; margin-top: 8px;">Prepared January 2026 • Rayaan's EHCP Journey</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        function showTab(event, tabId) {
+            const parent = event.target.closest('section');
+            parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            parent.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Accordion functionality
+        function toggleAccordion(header) {
+            const item = header.closest('.accordion-item');
+            item.classList.toggle('open');
+        }
+
+        // Copy text functionality
+        function copyText(button) {
+            const wordingBlock = button.previousElementSibling;
+            const text = wordingBlock.innerText.replace(wordingBlock.querySelector('.wording-block-header')?.innerText || '', '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '✓ Copied!';
+                button.style.background = '#276749';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                }, 2000);
+            });
+        }
+
+        function copyToClipboard(id) {
+            const emailText = `Subject: Rayaan [Surname] — EHCP Pre-Draft Parental Preference
+
+Dear SEN Caseworker,
+
+We are writing to confirm our parental preference regarding Rayaan's Education, Health and Care Plan, which is currently being constructed.
+
+Our preference is for Rayaan to attend a mainstream primary school with full-time 1:1 support, in line with the recommendations made by health professionals and the Rodney House Outreach Team.
+
+We believe Crown Street Primary School would be a suitable Reception placement for September 2026 and request that the school is formally consulted during the EHCP drafting process.
+
+We have also submitted Rayaan's mainstream Reception application in parallel with this EHCP process.
+
+Please confirm receipt and advise of next steps.
+
+Yours sincerely,
+[Parent Names]`;
+            
+            navigator.clipboard.writeText(emailText).then(() => {
+                const button = document.querySelector('.copy-btn');
+                const originalText = button.innerHTML;
+                button.innerHTML = '✓ Copied!';
+                button.style.background = '#276749';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                }, 2000);
+            });
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
